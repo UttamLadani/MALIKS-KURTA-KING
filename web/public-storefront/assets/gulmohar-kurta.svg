@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="20" x2="600" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#dce1d4"/><stop offset="1" stop-color="#b6c0b1"/></linearGradient>
+    <linearGradient id="cloth" x1="230" y1="140" x2="400" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#768b72"/><stop offset="1" stop-color="#526a59"/></linearGradient>
+    <pattern id="leaf" width="54" height="52" patternUnits="userSpaceOnUse"><path d="M27 5c11 9 15 19 0 29C12 24 16 14 27 5Z" fill="#e1d6b7" fill-opacity=".65"/><path d="M27 33c-2-8-2-15 0-23m0 36c12-10 14-17 8-23m-8 23c-12-10-14-17-8-23" stroke="#dfd0a8" stroke-width="1.4"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v780H0z"/><path d="M77 780V315C77 159 174 58 300 58s223 101 223 257v465H77Z" fill="#edf0e7" fill-opacity=".4"/>
+  <path d="m218 142 47-20 35 24 35-24 47 20 84 118-54 39-42-66 16 347c-53 34-181 34-234 0l16-347-42 66-54-39 84-118Z" fill="url(#cloth)" stroke="#526653" stroke-width="2"/>
+  <path d="M263 124c0 25 15 44 37 44s37-19 37-44" stroke="#efe6cd" stroke-width="4"/><path d="M265 187h70v300h-70z" fill="url(#leaf)" opacity=".95"/>
+  <path d="M218 234h-5m-6 31h-5m-7 31h-5m-7 31h-5m-7 31h-5m-7 31h-5m-6 31h-5m-5 31h-5m-4 31h-5m6-279h5m5 31h5m7 31h5m7 31h5m7 31h5m7 31h5m6 31h5m5 31h5m4 31h5" stroke="#dfd0a8" stroke-width="3"/>
+  <path d="M240 543h120m-114 24h108m-102 24h96" stroke="#e0d5bb" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M283 202h5m24 0h5m-34 41h5m24 0h5m-34 41h5m24 0h5m-34 41h5m24 0h5m-34 41h5m24 0h5m-34 41h5m24 0h5m-34 41h5m24 0h5" stroke="#efe6cd" stroke-linecap="round" stroke-width="3"/>
+  <path d="M75 697h450" stroke="#8c9a87" stroke-opacity=".55"/><circle cx="481" cy="116" r="29" fill="#f2f0e8" fill-opacity=".43"/>
+</svg>

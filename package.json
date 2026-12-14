@@ -1,0 +1,36 @@
+{
+  "name": "maliks-kurta-king",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --config web/vite.config.js web",
+    "dev:all": "concurrently \"npm run dev\" \"npm run api\"",
+    "api": "node backend/src/server.js",
+    "build": "vite build --config web/vite.config.js web",
+    "preview": "vite preview --config web/vite.config.js",
+    "test": "node --test --test-reporter=tap backend/test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.468.0",
+    "mongoose": "^9.13.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7"
+  }
+}

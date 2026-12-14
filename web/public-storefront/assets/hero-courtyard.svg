@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#b89b78"/><stop offset=".52" stop-color="#89765e"/><stop offset="1" stop-color="#3b5146"/></linearGradient>
+    <linearGradient id="light" x1="750" y1="20" x2="1250" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#f8dfae" stop-opacity=".85"/><stop offset="1" stop-color="#f8dfae" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fabric" x1="1030" y1="230" x2="1180" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#d8c49b"/><stop offset="1" stop-color="#a88f68"/></linearGradient>
+    <pattern id="floor" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 2 68 35 35 68 2 35 35 2Z" stroke="#ddc9a7" stroke-opacity=".17" stroke-width="1"/><circle cx="35" cy="35" r="3" fill="#ddc9a7" fill-opacity=".2"/></pattern>
+    <pattern id="cloth" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 3c3 7 8 10 14 14-6 4-11 7-14 14-3-7-8-10-14-14C9 13 14 10 17 3Z" stroke="#735d47" stroke-opacity=".38" stroke-width="1.3"/><circle cx="17" cy="17" r="2" fill="#f3e5c7" fill-opacity=".75"/></pattern>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/>
+  <path fill="#d2b88f" fill-opacity=".4" d="M0 0h680v650H0z"/>
+  <path fill="url(#light)" d="M460 0h900v820H460z"/>
+  <path d="M610 690V322c0-190 154-344 344-344s344 154 344 344v368" stroke="#ead7b3" stroke-opacity=".36" stroke-width="30"/>
+  <path d="M672 685V339c0-155 126-281 281-281s281 126 281 281v346" fill="#627062" fill-opacity=".2"/>
+  <path d="M0 675h1600v225H0z" fill="#78664f"/>
+  <path d="M0 675h1600v225H0z" fill="url(#floor)"/>
+  <path d="M770 674c92-39 254-38 365 3l150 223H641l129-226Z" fill="#8b3f36"/>
+  <path d="M770 674c92-39 254-38 365 3l150 223H641l129-226Z" fill="url(#floor)" opacity=".55"/>
+  <path d="M1013 213c-54 0-88 42-88 91 0 57 42 100 88 100s88-43 88-100c0-49-34-91-88-91Z" fill="#aa7755"/>
+  <path d="M924 295c-2-75 38-126 103-126 53 0 92 43 90 106-19-24-36-41-62-49-32 41-78 62-131 69Z" fill="#453e36"/>
+  <path d="M974 402h79l25 67 99 57-40 68-86-45 3 182H963l7-181-91 45-37-69 99-58 33-66Z" fill="url(#fabric)"/>
+  <path d="m974 402 39 45 39-45-18-20h-43l-17 20Z" fill="#efe0c2"/>
+  <path d="m974 402 39 45 39-45-18-20h-43l-17 20Z" fill="url(#cloth)"/>
+  <path d="M963 505h177M966 548h170M968 592h166M968 638h167" stroke="#755d48" stroke-opacity=".38" stroke-width="2"/>
+  <path d="m976 477 11 13-11 13-11-13 11-13Zm73 0 11 13-11 13-11-13 11-13Zm-36 42 11 13-11 13-11-13 11-13Zm-36 44 11 13-11 13-11-13 11-13Zm73 0 11 13-11 13-11-13 11-13Zm-37 43 11 13-11 13-11-13 11-13Z" stroke="#846b50" stroke-opacity=".8" stroke-width="2"/>
+  <path d="M1034 469c20 75 13 166 4 263" stroke="#f4e7ca" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M1434 685c-18-94 1-168 38-219 20 85 10 157-38 219Zm56 10c6-104 41-177 91-215-5 94-36 168-91 215Zm-91-2c-52-77-68-153-49-217 46 73 62 146 49 217Z" fill="#344b3b"/>
+  <path d="M1474 696c-1-88 7-160 0-228m17 227c13-89 40-153 85-205m-149 205c-29-83-47-145-61-196" stroke="#bd9b6b" stroke-opacity=".6" stroke-width="7"/>
+  <path d="M1398 690h168l-19 94h-130l-19-94Z" fill="#a16b4e"/>
+  <path d="M1410 710h144m-139 25h134m-130 25h126" stroke="#e0b385" stroke-opacity=".65" stroke-width="3"/>
+  <circle cx="151" cy="162" r="92" fill="#ead7b3" fill-opacity=".22"/>
+  <path d="M0 0h1600v900H0z" fill="#18261e" fill-opacity=".12"/>
+</svg>

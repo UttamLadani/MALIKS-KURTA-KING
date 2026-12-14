@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#e7ddd0"/><stop offset="1" stop-color="#d4c6b4"/></linearGradient>
+    <linearGradient id="cloth" x1="220" y1="140" x2="380" y2="680" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ead8"/><stop offset="1" stop-color="#ded0b8"/></linearGradient>
+    <pattern id="embroider" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M19 3c3 7 8 12 15 16-7 4-12 9-15 16-3-7-8-12-15-16C11 15 16 10 19 3Z" stroke="#ad805e" stroke-opacity=".55" stroke-width="1.4"/><circle cx="19" cy="19" r="2.2" fill="#b68e6a" fill-opacity=".7"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h600v780H0z"/><path d="M67 780V300C67 151 172 45 300 45s233 106 233 255v480H67Z" fill="#f0e9dd" fill-opacity=".55"/>
+  <path d="m218 142 47-20 35 24 35-24 47 20 84 118-54 39-42-66 16 347c-53 34-181 34-234 0l16-347-42 66-54-39 84-118Z" fill="url(#cloth)" stroke="#ab9476" stroke-width="2"/>
+  <path d="M263 124c0 25 15 44 37 44s37-19 37-44" stroke="#9d7458" stroke-width="4"/><path d="M300 169v385" stroke="#ad805e" stroke-width="2"/>
+  <path d="M269 195h62v282h-62z" fill="url(#embroider)" opacity=".8"/>
+  <path d="M223 229h-5m-6 31h-5m-7 31h-5m-7 31h-5m-7 31h-5m-7 31h-5m-6 31h-5m-5 31h-5m-3 31h-5m6-279h5m5 31h5m7 31h5m7 31h5m7 31h5m7 31h5m6 31h5m5 31h5m3 31h5" stroke="#a47658" stroke-width="3"/>
+  <path d="M245 548h110m-104 24h98m-92 24h86" stroke="#b48b69" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M279 208h8m26 0h8M279 248h8m26 0h8M279 288h8m26 0h8M279 328h8m26 0h8M279 368h8m26 0h8M279 408h8m26 0h8M279 448h8m26 0h8" stroke="#9e7657" stroke-linecap="round" stroke-width="3"/>
+  <path d="M73 699h454" stroke="#b9a489" stroke-opacity=".48"/><circle cx="479" cy="101" r="33" fill="#c6a785" fill-opacity=".3"/>
+</svg>

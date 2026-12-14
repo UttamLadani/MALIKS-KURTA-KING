@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#ddc7a6"/><stop offset="1" stop-color="#9c745a"/></linearGradient>
+    <linearGradient id="dress" x1="490" y1="113" x2="490" y2="675" gradientUnits="userSpaceOnUse"><stop stop-color="#345a65"/><stop offset="1" stop-color="#183942"/></linearGradient>
+    <pattern id="embroidery" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 3c4 9 11 17 21 21-10 4-17 12-21 21-4-9-11-17-21-21 10-4 17-12 21-21Z" stroke="#dbbd88" stroke-width="1.7"/><circle cx="24" cy="24" r="3" fill="#e4cb9c"/><path d="M24 12v24m-12-12h24" stroke="#d5b27b" stroke-width="1.2"/></pattern>
+    <pattern id="wall" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 0v56M0 28h56" stroke="#f5e4c9" stroke-opacity=".13" stroke-width="1"/><circle cx="28" cy="28" r="2" fill="#f5e4c9" fill-opacity=".3"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h900v700H0z"/><path fill="url(#wall)" d="M0 0h900v700H0z"/>
+  <path d="M90 700V333C90 147 220 20 450 20s360 127 360 313v367H90Z" fill="#f0e1c8" fill-opacity=".25" stroke="#f2e2c7" stroke-opacity=".6" stroke-width="3"/>
+  <circle cx="688" cy="148" r="75" fill="#efcf92" fill-opacity=".55"/><path d="M0 624h900v76H0z" fill="#564b3e" fill-opacity=".7"/>
+  <path d="M431 106c0 38 28 68 62 68s62-30 62-68" fill="#926849"/><path d="M430 109c-2-47 24-76 64-76 35 0 61 29 60 72-20-22-39-29-65-32-16 20-34 32-59 36Z" fill="#433b36"/>
+  <path d="m420 183 40-18 33 23 33-23 40 18 67 93-47 37-35-56 12 259c-44 33-145 33-189 0l12-259-35 56-47-37 67-93Z" fill="url(#dress)" stroke="#223f46" stroke-width="2"/>
+  <path d="M460 165c0 23 13 41 33 41s33-18 33-41" stroke="#eddbb6" stroke-width="4"/>
+  <path d="M451 228h84v276h-84z" fill="url(#embroidery)"/>
+  <path d="M383 555c77 25 188 25 266 0" stroke="#d9bd8f" stroke-width="4"/>
+  <path d="M362 277h-7m-12 31h-6m-13 31h-6m-11 31h-6m-12 31h-6m-12 31h-6m-10 31h-6m-8 31h-6m-4 31h-6m261-279h7m12 31h6m13 31h6m11 31h6m12 31h6m12 31h6m10 31h6m8 31h6m4 31h6" stroke="#dfc38f" stroke-width="3"/>
+  <path d="M252 667h480" stroke="#efddbd" stroke-opacity=".38" stroke-width="2"/>
+  <path d="M151 521c-20-73-9-132 23-180 25 62 24 122-23 180Zm47 28c6-76 33-129 73-159-5 69-30 124-73 159Zm-78-7c-39-57-52-111-37-157 34 53 46 105 37 157Z" fill="#354d3f"/><path d="M194 554c-1-66 7-113 0-161m4 160c10-64 32-111 66-148m-115 148c-22-60-36-105-47-142" stroke="#9a7957" stroke-width="5"/>
+</svg>
