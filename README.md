@@ -11,6 +11,8 @@ Requires Node.js 20.19+. Install dependencies with `npm ci`.
 
 Run both processes together with `npm run dev:all`. The API reads configuration from `backend/.env`. The storefront and health endpoint run without MongoDB; registration and login require a reachable MongoDB instance and `JWT_SECRET`. The sample environment file contains placeholders only; never commit real credentials.
 
+The storefront includes sample kurta photography. Photo sources, creators, and licenses are listed in [the photo credits](web/public-storefront/assets/PHOTO-CREDITS.md). Replace these sample images with photos of actual inventory before accepting product orders.
+
 Authentication routes are `POST /api/v1/auth/register` and `POST /api/v1/auth/login`. `GET /api/v1/auth/me` is a protected verification route; send its JWT in an `Authorization: Bearer <token>` header.
 
 ## Checks
@@ -18,4 +20,4 @@ Authentication routes are `POST /api/v1/auth/register` and `POST /api/v1/auth/lo
 - `npm run build` builds the storefront.
 - `npm test` covers the health endpoint, authentication input validation, and valid, missing, expired, malformed, and incorrectly signed JWTs.
 
-The customer portal and admin directories are reserved for the next implementation phase. Storefront artwork is bundled locally as SVG files, so the page does not depend on third-party image hosts.
+The customer portal and admin directories are reserved for the next implementation phase. Storefront photos are bundled locally, so the page does not depend on third-party image hosts.
