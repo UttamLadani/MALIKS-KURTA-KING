@@ -153,11 +153,11 @@ export default function App() {
         </section>
 
         <section className="story-banner">
-          <div className="story-banner__image"><img src="/public-storefront/assets/gulmohar-kurta-photo.jpg" alt="Model wearing a white printed kurta and pink leggings" loading="lazy" /></div>
+          <div className="story-banner__image"><img src="/public-storefront/assets/gulmohar-kurta-photo.jpg" alt="Man wearing a royal blue kurta outdoors" loading="lazy" /></div>
           <div className="story-banner__content"><p className="eyebrow">A THING OF MANY HANDS</p><h2>Good clothes.<br /><em>Good hands.</em></h2><p>Every thread carries a little of the person who made it. We work with India's craft communities to bring you pieces made slowly, and made to last.</p><a className="text-link" href="#our-story">Get to know our craft <ArrowRight size={16} /></a><span className="story-banner__ornament">✳</span></div>
         </section>
 
-        <section className="occasion-section"><div><p className="eyebrow">A NOTE FOR THE BIG DAYS</p><h2>For the <em>long-awaited</em><br />and the last-minute.</h2><p>Celebration-ready, without ever trying too hard.</p><Button variant="outline" onClick={() => handleNavigate('Wedding edit')}>Explore the occasion edit <ArrowRight size={16} /></Button></div><img src="/public-storefront/assets/mehfil-set-photo.jpg" alt="Model wearing a peacock teal kurta with a red dupatta" loading="lazy" /></section>
+        <section className="occasion-section"><div><p className="eyebrow">A NOTE FOR THE BIG DAYS</p><h2>For the <em>long-awaited</em><br />and the last-minute.</h2><p>Celebration-ready, without ever trying too hard.</p><Button variant="outline" onClick={() => handleNavigate('Wedding edit')}>Explore the occasion edit <ArrowRight size={16} /></Button></div><img src="/public-storefront/assets/mehfil-set-photo.jpg" alt="Man wearing an olive-green embroidered kurta at a festive event" loading="lazy" /></section>
 
         <section className="quote-section"><span className="quote-mark">“</span><blockquote>It feels like wearing a story my mother would tell.</blockquote><p>ANANYA S. &nbsp;·&nbsp; A NOTE FROM OUR COMMUNITY</p><div className="quote-dots"><span /><span /><span /></div></section>
       </main>

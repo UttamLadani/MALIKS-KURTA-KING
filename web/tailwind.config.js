@@ -2,7 +2,13 @@
 export default {
   content: {
     relative: true,
-    files: ['./index.html', './public-storefront/**/*.{js,jsx}', './shared-ui/**/*.{js,jsx}'],
+    files: [
+      './index.html',
+      './public-storefront/**/*.{js,jsx}',
+      './customer-portal/**/*.{js,jsx}',
+      './web-admin/**/*.{js,jsx}',
+      './shared-ui/**/*.{js,jsx}',
+    ],
   },
   theme: {
     extend: {
