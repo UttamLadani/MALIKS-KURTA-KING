@@ -6,7 +6,7 @@ import Button from '../shared-ui/components/Button.jsx';
 import Badge from '../shared-ui/components/Badge.jsx';
 import Input from '../shared-ui/components/Input.jsx';
 import Modal from '../shared-ui/components/Modal.jsx';
-import { products } from './data/products.js';
+import { products } from './modules/products.js';
 
 const money = (amount) => `₹${amount.toLocaleString('en-IN')}`;
 
