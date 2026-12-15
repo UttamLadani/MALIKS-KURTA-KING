@@ -7,8 +7,9 @@
     "node": "^20.19.0"
   },
   "scripts": {
-    "dev": "vite --config web/vite.config.js web",
-    "dev:all": "concurrently \"npm run dev\" \"npm run api\"",
+    "dev": "concurrently \"npm run dev:web\" \"npm run api\"",
+    "dev:web": "vite --config web/vite.config.js web",
+    "dev:all": "npm run dev",
     "api": "node backend/src/server.js",
     "build": "vite build --config web/vite.config.js web",
     "preview": "vite preview --config web/vite.config.js",
