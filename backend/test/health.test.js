@@ -26,6 +26,28 @@ test('health endpoint returns an ok status and an ISO timestamp', async () => {
   assert.equal(new Date(body.timestamp).toISOString(), body.timestamp);
 });
 
+test('newsletter endpoint rejects missing or invalid email addresses', async () => {
+  const responses = await Promise.all([
+    fetch(`${baseUrl}/api/v1/newsletter/subscribe`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({}),
+    }),
+    fetch(`${baseUrl}/api/v1/newsletter/subscribe`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'not-an-email' }),
+    }),
+  ]);
+  const bodies = await Promise.all(responses.map((response) => response.json()));
+
+  assert.deepEqual(responses.map((response) => response.status), [400, 400]);
+  assert.deepEqual(bodies.map((body) => body.error), [
+    'Enter a valid email address.',
+    'Enter a valid email address.',
+  ]);
+});
+
 test('protected profile endpoint rejects a missing bearer token', async () => {
   const response = await fetch(`${baseUrl}/api/v1/auth/me`);
 

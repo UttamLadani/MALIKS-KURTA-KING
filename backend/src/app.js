@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import authRoutes from './routes/authRoutes.js';
+import newsletterRoutes from './routes/newsletterRoutes.js';
 import { authJwtGuard } from './middleware/authJwtGuard.js';
 
 const app = express();
@@ -15,6 +16,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/newsletter', newsletterRoutes);
 app.get('/api/v1/auth/me', authJwtGuard, (req, res) => {
   res.status(200).json({ user: req.user });
 });

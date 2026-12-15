@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowRight, Check, ChevronDown, Heart, Minus, Plus, Search, ShoppingBag, SlidersHorizontal, Sparkles, Truck, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, ChevronDown, Heart, Minus, Plus, Search, ShoppingBag, SlidersHorizontal, Sparkles, Trash2, Truck, X } from 'lucide-react';
 import Header from '../shared-ui/components/Header.jsx';
 import Footer from '../shared-ui/components/Footer.jsx';
 import Button from '../shared-ui/components/Button.jsx';
@@ -10,25 +10,62 @@ import { products } from './modules/products.js';
 
 const money = (amount) => `₹${amount.toLocaleString('en-IN')}`;
 
-function ProductCard({ product, isFavorite, onFavorite, onAdd }) {
+function ProductCard({ product, isFavorite, onFavorite, onAdd, onOpenDetails }) {
   return (
     <article className="product-card">
       <div className="product-card__image-wrap">
-        <img className="product-card__image" src={product.image} alt={product.name} loading="lazy" />
+        <button className="product-card__image-button" onClick={() => onOpenDetails(product)} aria-label={`View details for ${product.name}`}>
+          <img className="product-card__image" src={product.image} alt={product.name} loading="lazy" />
+        </button>
         {product.tag && <Badge className="product-tag">{product.tag}</Badge>}
         <button className={`favorite-button ${isFavorite ? 'favorite-button--active' : ''}`} onClick={() => onFavorite(product.id)} aria-label={isFavorite ? `Remove ${product.name} from favorites` : `Add ${product.name} to favorites`}>
           <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
         </button>
-        <button className="quick-add" onClick={() => onAdd(product)}><Plus size={16} /> Quick add</button>
+        <button className="quick-add" onClick={() => onAdd(product, 'M')}><Plus size={16} /> Quick add · M</button>
       </div>
       <div className="product-card__info">
-        <div><h3>{product.name}</h3><p>{product.color}</p></div><strong>{money(product.price)}</strong>
+        <div><h3><button className="product-card__title" onClick={() => onOpenDetails(product)}>{product.name}</button></h3><p>{product.color}</p></div><strong>{money(product.price)}</strong>
       </div>
     </article>
   );
 }
 
-function CartPanel({ cart, onClose, onQuantity, onCheckout }) {
+function ProductDetailsModal({ product, onClose, onAdd }) {
+  const [selectedSize, setSelectedSize] = useState(product.sizes.includes('M') ? 'M' : product.sizes[0]);
+
+  return (
+    <Modal open onClose={onClose} title={product.name} className="product-details-modal">
+      <div className="product-details">
+        <img src={product.image} alt={product.name} />
+        <div className="product-details__content">
+          {product.tag && <Badge className="product-tag-inline">{product.tag}</Badge>}
+          <p className="eyebrow">{product.color} · {product.category}</p>
+          <strong className="product-details__price">{money(product.price)}</strong>
+          <p className="product-details__description">{product.description}</p>
+          <fieldset className="product-size-picker">
+            <legend>Select size</legend>
+            <div>{product.sizes.map((size) => (
+              <button
+                key={size}
+                type="button"
+                className={selectedSize === size ? 'product-size--selected' : ''}
+                aria-pressed={selectedSize === size}
+                onClick={() => setSelectedSize(size)}
+              >
+                {size}
+              </button>
+            ))}</div>
+          </fieldset>
+          <Button className="product-details__add" onClick={() => { onAdd(product, selectedSize); onClose(); }}>
+            Add size {selectedSize} to bag <Plus size={17} />
+          </Button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function CartPanel({ cart, onClose, onQuantity, onRemove, onCheckout }) {
   const items = Object.values(cart);
   const subtotal = items.reduce((total, item) => total + item.product.price * item.quantity, 0);
   return (
@@ -37,8 +74,8 @@ function CartPanel({ cart, onClose, onQuantity, onCheckout }) {
         <div className="cart-panel__header"><div><p className="eyebrow">YOUR EDIT</p><h2>Shopping bag <span>({items.reduce((count, item) => count + item.quantity, 0)})</span></h2></div><button className="icon-button" onClick={onClose} aria-label="Close bag"><X size={21} /></button></div>
         {items.length === 0 ? <div className="empty-cart"><ShoppingBag size={34} strokeWidth={1.2} /><h3>Your bag is taking a breather.</h3><p>Find something beautiful for your next moment.</p><Button onClick={onClose}>Explore the collection</Button></div> : <>
           <div className="shipping-note"><Truck size={16} /> {subtotal >= 2999 ? 'You have complimentary shipping!' : `You're ${money(2999 - subtotal)} away from complimentary shipping`}</div>
-          <div className="cart-items">{items.map(({ product, quantity }) => <div className="cart-item" key={product.id}>
-            <img src={product.image} alt="" /><div className="cart-item__detail"><h3>{product.name}</h3><p>{product.color} · M</p><div className="quantity-control"><button aria-label={`Decrease ${product.name} quantity`} onClick={() => onQuantity(product.id, -1)}><Minus size={13} /></button><span>{quantity}</span><button aria-label={`Increase ${product.name} quantity`} onClick={() => onQuantity(product.id, 1)}><Plus size={13} /></button></div></div><strong>{money(product.price * quantity)}</strong>
+          <div className="cart-items">{Object.entries(cart).map(([cartKey, { product, size, quantity }]) => <div className="cart-item" key={cartKey}>
+            <img src={product.image} alt="" /><div className="cart-item__detail"><h3>{product.name}</h3><p>{product.color} · {size}</p><div className="quantity-control"><button aria-label={`Decrease ${product.name} quantity`} onClick={() => onQuantity(cartKey, -1)}><Minus size={13} /></button><span>{quantity}</span><button aria-label={`Increase ${product.name} quantity`} onClick={() => onQuantity(cartKey, 1)}><Plus size={13} /></button></div><button className="cart-item__remove" onClick={() => onRemove(cartKey)}><Trash2 size={14} /> Remove product</button></div><strong>{money(product.price * quantity)}</strong>
           </div>)}</div>
           <div className="cart-summary"><div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><p>Shipping and taxes calculated at checkout.</p><Button className="checkout-button" onClick={onCheckout}>Continue to checkout <ArrowRight size={17} /></Button><small>Secure checkout · Easy returns within 7 days</small></div>
         </>}
@@ -57,6 +94,7 @@ export default function App() {
   const [searchTerm, setSearchTerm] = useState('');
   const [toast, setToast] = useState('');
   const [newsletterMessage, setNewsletterMessage] = useState('');
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
   const filteredProducts = useMemo(() => {
@@ -82,19 +120,30 @@ export default function App() {
     setToast(message);
     window.setTimeout(() => setToast(''), 2600);
   };
-  const addToCart = (product) => {
-    setCart((current) => ({ ...current, [product.id]: { product, quantity: (current[product.id]?.quantity || 0) + 1 } }));
-    notify(`${product.name} added to your bag`);
+  const addToCart = (product, size = 'M') => {
+    const cartKey = `${product.id}-${size}`;
+    setCart((current) => ({ ...current, [cartKey]: { product, size, quantity: (current[cartKey]?.quantity || 0) + 1 } }));
+    notify(`${product.name} · size ${size} added to your bag`);
   };
-  const changeQuantity = (id, amount) => setCart((current) => {
-    const nextQuantity = current[id].quantity + amount;
+  const changeQuantity = (cartKey, amount) => setCart((current) => {
+    const nextQuantity = current[cartKey].quantity + amount;
     if (nextQuantity <= 0) {
       const next = { ...current };
-      delete next[id];
+      delete next[cartKey];
       return next;
     }
-    return { ...current, [id]: { ...current[id], quantity: nextQuantity } };
+    return { ...current, [cartKey]: { ...current[cartKey], quantity: nextQuantity } };
   });
+  const removeFromCart = (cartKey) => {
+    const item = cart[cartKey];
+    if (!item) return;
+    setCart((current) => {
+      const next = { ...current };
+      delete next[cartKey];
+      return next;
+    });
+    notify(`${item.product.name} · size ${item.size} removed from your bag`);
+  };
   const toggleFavorite = (id) => setFavorites((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
   const handleNavigate = (nextCategory) => {
     if (nextCategory === 'Account') {
@@ -147,7 +196,7 @@ export default function App() {
             </div>
           </div>
           {filteredProducts.length > 0 ? <div className="product-grid">
-            {filteredProducts.map((product) => <ProductCard key={product.id} product={product} isFavorite={favorites.includes(product.id)} onFavorite={toggleFavorite} onAdd={addToCart} />)}
+            {filteredProducts.map((product) => <ProductCard key={product.id} product={product} isFavorite={favorites.includes(product.id)} onFavorite={toggleFavorite} onAdd={addToCart} onOpenDetails={setSelectedProduct} />)}
           </div> : <div className="no-products"><Heart size={25} /><h3>{category === 'Favorites' ? 'Your favorites will feel right at home here.' : 'No pieces found just yet.'}</h3><p>{category === 'Favorites' ? 'Tap the heart on anything you love to save it.' : 'Try a different search or explore another collection.'}</p><Button variant="outline" onClick={() => { setCategory('New arrivals'); setSearchTerm(''); }}>Explore new arrivals</Button></div>}
           {!showAll && category !== 'Favorites' && !searchTerm && products.length > 4 && <div className="load-more"><Button variant="outline" onClick={() => setShowAll(true)}>Show me more <ArrowDown size={15} /></Button></div>}
         </section>
@@ -161,10 +210,21 @@ export default function App() {
 
         <section className="quote-section"><span className="quote-mark">“</span><blockquote>It feels like wearing a story my mother would tell.</blockquote><p>ANANYA S. &nbsp;·&nbsp; A NOTE FROM OUR COMMUNITY</p><div className="quote-dots"><span /><span /><span /></div></section>
       </main>
-      <Footer onNewsletter={(email) => { setNewsletterMessage(`You're on the list, ${email}. Welcome in!`); notify('You’re on the list. Welcome in!'); }} />
+      <Footer onNewsletter={async (email) => {
+        const response = await fetch('/api/v1/newsletter/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Unable to subscribe right now. Please try again.');
+        setNewsletterMessage(result.message);
+        notify(result.message);
+      }} />
 
+      {selectedProduct && <ProductDetailsModal key={selectedProduct.id} product={selectedProduct} onClose={() => setSelectedProduct(null)} onAdd={addToCart} />}
       {searchOpen && <div className="search-bar"><Search size={18} /><Input id="product-search" value={searchTerm} onChange={(event) => { setSearchTerm(event.target.value); setCategory('New arrivals'); setShowAll(true); }} placeholder="Find your next favourite..." aria-label="Search products" /><button className="icon-button" onClick={() => { setSearchOpen(false); setSearchTerm(''); }} aria-label="Close search"><X size={19} /></button></div>}
-      {cartOpen && <CartPanel cart={cart} onClose={() => setCartOpen(false)} onQuantity={changeQuantity} onCheckout={() => notify('Online checkout is not connected yet. No order has been placed.')} />}
+      {cartOpen && <CartPanel cart={cart} onClose={() => setCartOpen(false)} onQuantity={changeQuantity} onRemove={removeFromCart} onCheckout={() => notify('Online checkout is not connected yet. No order has been placed.')} />}
       <Modal open={Boolean(newsletterMessage)} onClose={() => setNewsletterMessage('')} title="A good thing, indeed."><div className="newsletter-success"><span><Check size={22} /></span><p>{newsletterMessage}</p><Button onClick={() => setNewsletterMessage('')}>Lovely, thanks</Button></div></Modal>
       {toast && <div className="toast" role="status"><Check size={16} /> {toast}</div>}
     </div>

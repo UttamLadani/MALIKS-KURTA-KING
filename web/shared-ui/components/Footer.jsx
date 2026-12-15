@@ -1,6 +1,27 @@
+import { useState } from 'react';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 
 export default function Footer({ onNewsletter }) {
+  const [newsletterError, setNewsletterError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleNewsletterSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const email = form.elements.namedItem('email').value;
+    setNewsletterError('');
+    setIsSubmitting(true);
+
+    try {
+      await onNewsletter(email);
+      form.reset();
+    } catch (error) {
+      setNewsletterError(error instanceof Error ? error.message : 'Unable to subscribe right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-main">
@@ -16,10 +37,11 @@ export default function Footer({ onNewsletter }) {
         <div className="footer-newsletter">
           <h3>A little something in your inbox.</h3>
           <p>New drops, thoughtful stories, and 10% off your first order.</p>
-          <form className="newsletter-form" onSubmit={(event) => { event.preventDefault(); onNewsletter(event.currentTarget.email.value); event.currentTarget.reset(); }}>
-            <input name="email" type="email" placeholder="Your email address" aria-label="Your email address" required />
-            <button type="submit" aria-label="Subscribe"><ArrowUpRight size={19} /></button>
+          <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+            <input name="email" type="email" placeholder="Your email address" aria-label="Your email address" autoComplete="email" maxLength={254} required />
+            <button type="submit" aria-label={isSubmitting ? 'Subscribing' : 'Subscribe'} disabled={isSubmitting}><ArrowUpRight size={19} /></button>
           </form>
+          {newsletterError && <p className="newsletter-form__error" role="alert">{newsletterError}</p>}
         </div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Malik's Kurta King</span><span>Made with intention in India</span><div><a href="#privacy">Privacy</a><a href="#terms">Terms</a></div></div>
