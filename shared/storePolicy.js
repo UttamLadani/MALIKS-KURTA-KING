@@ -1,0 +1,2 @@
+export const FREE_SHIPPING_THRESHOLD = 2999;
+export const STANDARD_SHIPPING_FEE = 99;

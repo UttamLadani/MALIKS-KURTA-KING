@@ -1,6 +1,7 @@
 import { Heart, Menu, Search, ShoppingBag, UserRound, X } from 'lucide-react';
 import { useState } from 'react';
 import Button from './Button.jsx';
+import { FREE_SHIPPING_THRESHOLD } from '../../../shared/storePolicy.js';
 
 export default function Header({ cartCount, onCartOpen, onSearch, onNavigate, activeCategory }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,7 +15,7 @@ export default function Header({ cartCount, onCartOpen, onSearch, onNavigate, ac
   return (
     <>
       <div className="announcement">
-        <span>Complimentary shipping on orders over ₹2,999</span>
+        <span>Complimentary shipping on orders of ₹{FREE_SHIPPING_THRESHOLD.toLocaleString('en-IN')} or more</span>
         <span className="announcement__right">Crafted with care · Made for every occasion</span>
       </div>
       <header className="site-header">
@@ -36,6 +37,10 @@ export default function Header({ cartCount, onCartOpen, onSearch, onNavigate, ac
               {category}
             </button>
           ))}
+          <span className="nav-utility-divider" />
+          <button className="nav-link nav-link--utility" onClick={() => { onSearch(); setMenuOpen(false); }}>Search</button>
+          <button className="nav-link nav-link--utility" onClick={() => navigate('Favorites')}>Saved pieces</button>
+          <button className="nav-link nav-link--utility" onClick={() => navigate('Account')}>My account</button>
         </nav>
         <div className="header-actions">
           <button className="icon-button" aria-label="Search products" onClick={onSearch}><Search size={20} /></button>

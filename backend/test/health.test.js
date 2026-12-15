@@ -54,6 +54,45 @@ test('protected profile endpoint rejects a missing bearer token', async () => {
   assert.equal(response.status, 401);
 });
 
+test('customer order endpoints reject requests without a bearer token', async () => {
+  const responses = await Promise.all([
+    fetch(`${baseUrl}/api/v1/orders`),
+    fetch(`${baseUrl}/api/v1/orders`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ items: [], shippingAddress: {} }),
+    }),
+  ]);
+
+  assert.deepEqual(responses.map((response) => response.status), [401, 401]);
+});
+
+test('order endpoint rejects unknown catalog products before saving', async (context) => {
+  const previousSecret = process.env.JWT_SECRET;
+  context.after(() => {
+    if (previousSecret === undefined) delete process.env.JWT_SECRET;
+    else process.env.JWT_SECRET = previousSecret;
+  });
+  process.env.JWT_SECRET = 'test-secret-that-is-long-enough';
+  const token = jwt.sign({ role: 'customer' }, process.env.JWT_SECRET, { subject: '507f1f77bcf86cd799439011' });
+
+  const response = await fetch(`${baseUrl}/api/v1/orders`, {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      items: [{ productId: 'not-in-catalog', size: 'M', quantity: 1 }],
+      shippingAddress: {},
+    }),
+  });
+  const body = await response.json();
+
+  assert.equal(response.status, 400);
+  assert.equal(body.error, 'One of the products is no longer available.');
+});
+
 test('protected profile endpoint accepts a valid bearer token', async (context) => {
   const previousSecret = process.env.JWT_SECRET;
   context.after(() => {
